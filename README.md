@@ -52,7 +52,7 @@ Pin to a tag or branch for reproducibility:
 | Preset | Reference | Description |
 | ------ | --------- | ----------- |
 | `default.json` | `github>hasansezertasan/renovate-config` | Base config: `config:recommended`, semantic commits, dependency dashboard, `internal` label, and a `prek.toml` hook-`rev` custom manager (Renovate's built-in pre-commit manager only reads `.pre-commit-config.yaml`). Hook bumps are labeled `prek hook <owner/repo>` in commit/PR titles. |
-| `python.json` | `github>hasansezertasan/renovate-config:python` | Extends the base, adds `uv.lock` lock-file maintenance, `pep621` grouping for dev and non-major runtime updates, and strict constraints filtering so only releases compatible with the project's `requires-python` are proposed. |
+| `python.json` | `github>hasansezertasan/renovate-config:python` | Extends the base, adds `uv.lock` lock-file maintenance, and `pep621` grouping for dev and non-major runtime updates. It does not set `constraintsFiltering: strict`: Renovate's PEP 440 versioning has no subset check, so strict filtering keeps only releases whose `requires-python` is the exact same string as the project's and silently hides compatible updates. |
 | `automerge.json` | `github>hasansezertasan/renovate-config:automerge` | Opt-in. Automerges `patch`, `pin`, `pinDigest` and `digest` updates once every check passes (`platformAutomerge: false`, so Renovate checks the branch status itself). Minor and major updates still need review, and a grouped PR automerges only when every update in it qualifies. Extend it only from repos that have CI: in a repo with no checks, nothing can fail. |
 
 ### Automerge (opt-in)
